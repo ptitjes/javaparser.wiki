@@ -1,9 +1,17 @@
 Notes on Model
 ==============
 
-We have to set up the way Elems are feeded from source and from class files
+Binary Elems
+------------
 
-Source elems are feeded by an iterative process, namely:
+Binary elems are fed by inspecting class files. Names inside class files are fully qualified names. Hence, there is no name resolution to do.
+
+One of the hard bit in producing the binary part of the model is that we need some kind of laziness in loading from jars as we do only want to load the class files for types that are actually needed to analyze the sources.
+
+Source Elems
+------------
+
+Source Elems are fed by an iterative process, namely:
 (i) Scaffolding: build a hierarchy of Elems (enclosed-enclosing relationships) and other attributes for code statements and expressions (done for the Elem part)
 (ii) Surface typing pass 1: populate the type parameters of TypeElems and extends/implements relationships of Elems (done)
 (iii) Surface typing pass 2: populate all the other type attributes of Elems - that are field types, return types, parameter types and the like (pending)
