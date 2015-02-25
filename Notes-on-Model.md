@@ -8,6 +8,14 @@ Binary elems are fed by inspecting class files. Names inside class files are ful
 
 One of the hard bit in producing the binary part of the model is that we need some kind of laziness in loading from jars as we do only want to load the class files for types that are actually needed to analyze the sources.
 
+Producing the binary elements includes:
+- Having a index of packages present in provided class file directories and jars
+- Being able given a fully qualified type name to find a class file in said packages
+- Reading data from said class files and instantiating the ad-hoc Elems and TpeMirrors
+
+That resolution should be split in two phases:
+1- given a fully qualified type name
+
 Source Elems
 ------------
 
