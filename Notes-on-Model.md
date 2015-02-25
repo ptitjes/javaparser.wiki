@@ -15,7 +15,7 @@ Producing the binary elements includes:
 
 That resolution should be split in two phases:
 
-1- given a fully qualified type name
+1 given a fully qualified type name
 
 Source Elems
 ------------
