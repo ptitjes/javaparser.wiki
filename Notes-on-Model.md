@@ -42,8 +42,8 @@ Source Elems are fed by an iterative process, namely:
 After pass 3. above the model is complete from the point of view of jx.l.m
 Passes 4 and 5 are the one that will require the most work and refinements.
 
-Object structure
-----------------
+Data structures
+---------------
 
 The goal is to share the maximum of code between the binary and source model data structure. My bet is that, apart from the laziness requirement at the level of types for the binary model builder, both builder can use the same data-structure. We can do that by introducing the laziness for every one, even if that makes a useless indirection for the source model.
 
