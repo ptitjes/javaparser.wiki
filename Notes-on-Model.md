@@ -14,6 +14,7 @@ Producing the binary elements includes:
 - Reading data from said class files and instantiating the ad-hoc Elems and TpeMirrors
 
 That resolution should be split in two phases:
+
 1- given a fully qualified type name
 
 Source Elems
