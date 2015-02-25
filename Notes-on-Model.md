@@ -23,12 +23,23 @@ By the way, it should be noted that from the point of view of the semantic analy
 Source Elems
 ------------
 
+We call scopes a map of local name to thing. It is responsible to resolve what is associated to a name. A scope also has an enclosing scope to which it delegates name resolution in case a name is not found locally. An appropriate set of implementations of scopes makes it possible to render the declaration scoping of Java.
+
+We call attributes the semantic information that is dressed up on the AST nodes. We have three main classes of AST nodes that will be each dressed up with the same attributes:
+
+- Declarations: they are named (and thus contribute to the outer scope) and define a scope (types have member declarations, methods have parameter declarations, ...)
+- Statements: they can define a scope (local variable declarations define a scope that start from them up to the end of the current block) What else ?
+- Expressions: they have an actual type and an expected type. Determining the actual type is done in the type assignment phase, and correlating the two of them is done during the type checking phase.
+
 Source Elems are fed by an iterative process, namely:
 
 1. Scaffolding: build a hierarchy of Elems (enclosed-enclosing relationships) and other attributes for code statements and expressions (done for the Elem part)
 2. Surface typing pass 1: populate the type parameters of TypeElems and extends/implements relationships of Elems (done)
 3. Surface typing pass 2: populate all the other type attributes of Elems - that are field types, return types, parameter types and the like (pending)
-4. Name resolution for all the other attributes
+4. Name resolution and type assignment for all the other attributes
 5. Type checking and type inference
 
-After pass (iii) above the model is complete (except for the annotation part) from the point of view of jx.l.m
+After pass 3. above the model is complete from the point of view of jx.l.m
+Passes 4 and 5 are the one that will require the most work and refinements.
+
+
