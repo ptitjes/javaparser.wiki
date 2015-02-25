@@ -29,7 +29,7 @@ We call attributes the semantic information that is dressed up on the AST nodes.
 
 - Declarations: they are named (and thus contribute to the outer scope) and define a scope (types have member declarations, methods have parameter declarations, ...)
 - Statements: they can define a scope (local variable declarations define a scope that start from them up to the end of the current block) What else ?
-- Expressions: they have an actual type and an expected type. Determining the actual type is done in the type assignment phase, and correlating the two of them is done during the type checking phase.
+- Expressions: they have an actual type and an expected type. In the type assignment phase, the expected type is computed by top-down traversal and the actual type by bottom-up traversal. Correlating the actual and expected type is done during the type checking phase. What else ?
 
 Source Elems are fed by an iterative process, namely:
 
@@ -42,4 +42,9 @@ Source Elems are fed by an iterative process, namely:
 After pass 3. above the model is complete from the point of view of jx.l.m
 Passes 4 and 5 are the one that will require the most work and refinements.
 
+Object structure
+----------------
 
+The goal is to share the maximum of code between the binary and source model data structure. My bet is that, apart from the laziness requirement at the level of types for the binary model builder, both builder can use the same data-structure. We can do that by introducing the laziness for every one, even if that makes a useless indirection for the source model.
+
+For the annotations, we need a common data-structure that will be used by both the binary model builder for elements' annotations and the source model builder for both elements and types' annotations. That data structure has to model javax.lang.model.AnnotatedConstruct and implement its three methods. Both Elem and TpeMirror will contain an instance of that object and delegate to it calls of AnnotatedConstruct's method.
