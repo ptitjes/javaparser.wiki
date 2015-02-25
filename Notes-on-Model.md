@@ -15,7 +15,10 @@ Producing the binary elements includes:
 
 That resolution should be split in two phases:
 
-1 given a fully qualified type name
+1. Given a fully qualified type name, return a intermediate object
+2. That object, when asked for, will load the class file and return the appropriate TypeElem
+
+By the way, it should be noted that from the point of view of the semantic analysis, loading an inner-class element from a class file *may* also trigger the recursive load of the outer classes. Indeed, if a class A from source extends an inner class B from binary deps, then A may, in its code, reference (call or retrieve value of) an element of one of the outer-classes of B. (Ask for more explanations if necessary)
 
 Source Elems
 ------------
